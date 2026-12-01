@@ -1,6 +1,7 @@
 import { useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import { live } from "../store";
 
 const vertex = /* glsl */ `
   uniform float uTime;
@@ -8,14 +9,24 @@ const vertex = /* glsl */ `
   uniform float uPixelRatio;
   uniform vec3 uBox;
   uniform vec3 uOrigin;
+  uniform vec3 uPointer;
+  uniform float uWind;
   attribute float aSeed;
   varying float vAlpha;
   void main() {
     vec3 p = position;
+    // uTime here is "distance fallen", so speeding up never makes flakes jump
     p.y = mod(p.y - uTime * (0.18 + aSeed * 0.35), uBox.y);
+    p.x = mod(p.x + uWind * (0.6 + aSeed), uBox.x);
     p.x += sin(uTime * 0.35 + aSeed * 20.0) * 0.35;
     p.z += cos(uTime * 0.27 + aSeed * 13.0) * 0.35;
     vec3 world = uOrigin + p - vec3(uBox.x * 0.5, 0.0, uBox.z * 0.5);
+    // swirl away from the pointer
+    vec3 away = world - uPointer;
+    float dist = length(away);
+    float push = smoothstep(1.8, 0.0, dist);
+    world += normalize(away + vec3(0.0001)) * push * 1.1;
+    world.y += push * 0.4;
     vec4 mv = modelViewMatrix * vec4(world, 1.0);
     float depth = -mv.z;
     gl_PointSize = uSize * (0.4 + aSeed) * uPixelRatio / max(depth, 0.1);
@@ -34,6 +45,7 @@ const fragment = /* glsl */ `
 
 export default function Snow({ count = 2600, reduced = false }) {
   const mat = useRef();
+  const boost = useRef(0);
   const dpr = useThree((s) => s.viewport.dpr);
   const box = [44, 16, 56];
   const geo = useMemo(() => {
@@ -58,13 +70,22 @@ export default function Snow({ count = 2600, reduced = false }) {
       uPixelRatio: { value: dpr },
       uBox: { value: new THREE.Vector3(...box) },
       uOrigin: { value: new THREE.Vector3(0, -1.2, -14) },
+      uPointer: { value: new THREE.Vector3(0, -50, 0) },
+      uWind: { value: 0 },
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     []
   );
   useFrame((_, dt) => {
-    if (!reduced) mat.current.uniforms.uTime.value += dt;
-    mat.current.uniforms.uPixelRatio.value = dpr;
+    const u = mat.current.uniforms;
+    boost.current = THREE.MathUtils.damp(boost.current, live.snowBoost, 1.5, dt);
+    if (!reduced) {
+      u.uTime.value += dt * (1 + boost.current * 4);
+      u.uWind.value += dt * boost.current * 6;
+    }
+    u.uSize.value = 26 + boost.current * 14;
+    u.uPointer.value.set(...live.pointerWorld);
+    u.uPixelRatio.value = dpr;
   });
   return (
     <points geometry={geo} frustumCulled={false}>

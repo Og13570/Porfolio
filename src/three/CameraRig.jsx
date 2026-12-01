@@ -16,7 +16,7 @@ export default function CameraRig({ ringCenter, narrow, reduced }) {
     // lands to the right of the project list.
     const ox = narrow ? 0 : -1.5;
     const stops = [
-      { pos: v(0, 1.0, narrow ? 8 : 6.4), look: v(0, 0.7, 0) },
+      { pos: v(narrow ? 0 : -1.5, 1.0, narrow ? 8 : 6.4), look: v(narrow ? 0 : -1.5, 0.7, 0) },
       { pos: v(cx + ox, cy + 0.8, cz + RING_RADIUS + back), look: v(cx + ox, cy + (narrow ? -0.4 : 0.1), cz + RING_RADIUS * 0.3) },
       { pos: v(-4.6, 3.4, -2.5), look: v(3, 6, -45) },
       { pos: v(narrow ? 0 : -2.2, 1.0, narrow ? 6.2 : 5.2), look: v(narrow ? 0 : -2.2, narrow ? 1.6 : 0.8, 0) },

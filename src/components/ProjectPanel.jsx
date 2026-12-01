@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { projects } from "../data/portfolio";
-import { setState, useStore } from "../store";
+import { getState, setState, useStore } from "../store";
 
 // Slide-in case study panel. Esc or the backdrop closes it; arrows step through projects.
 export default function ProjectPanel() {
@@ -16,6 +16,7 @@ export default function ProjectPanel() {
     document.documentElement.classList.add("is-locked");
     closeBtn.current?.focus();
     const onKey = (e) => {
+      if (getState().terminalOpen) return;
       if (e.key === "Escape") close();
       if (e.key === "ArrowRight") step(1);
       if (e.key === "ArrowLeft") step(-1);

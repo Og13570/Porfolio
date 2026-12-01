@@ -16,7 +16,10 @@ export function Hero({ ready }) {
       <div className={`hero-foot${ready ? " is-in" : ""}`}>
         <p className="hero-role">{profile.role}</p>
         <p className="hero-intro">{profile.intro}</p>
-        <a className="hero-cue" href="#work">Scroll to descend</a>
+        <div className="hero-side">
+          <p className="hero-hint">Click the crystal or the snow.<span className="hint-keys"> Press <kbd>`</kbd> for a terminal.</span></p>
+          <a className="hero-cue" href="#work">Scroll to descend</a>
+        </div>
       </div>
     </section>
   );

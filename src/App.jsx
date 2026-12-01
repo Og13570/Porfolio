@@ -6,6 +6,7 @@ import Loader from "./components/Loader";
 import Hud from "./components/Hud";
 import Cursor from "./components/Cursor";
 import ProjectPanel from "./components/ProjectPanel";
+import Terminal from "./components/Terminal";
 import { Hero, Work, About, Contact } from "./components/Sections";
 
 const Scene = lazy(() => import("./three/Scene"));
@@ -53,6 +54,7 @@ export default function App() {
         <Contact />
       </main>
       <ProjectPanel />
+      <Terminal />
       <Cursor />
     </>
   );
