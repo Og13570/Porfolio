@@ -333,7 +333,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   margin: 0 0 1rem;
 }
 .about-p { margin: 0 0 2rem; color: var(--ice-dim); max-width: 56ch; }
-.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem; margin-bottom: 2rem; }
 .about-h { margin: 0 0 0.75rem; font-family: var(--mono); font-size: 0.78rem; font-weight: 500; color: var(--cyan); }
 .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .chips li {
@@ -346,13 +346,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .timeline { list-style: none; margin: 0; padding: 0; }
 .timeline li {
   display: grid;
-  grid-template-columns: 7.5rem 1fr auto;
+  grid-template-columns: 7.5rem 1fr;
   gap: 1rem;
   padding: 0.7rem 0;
   border-top: 1px solid var(--line);
   font-size: 0.92rem;
 }
 .timeline-period { font-family: var(--mono); font-size: 0.78rem; color: var(--ice-dim); padding-top: 0.15rem; }
+.timeline-body { display: grid; gap: 0.1rem; }
 .timeline-org { color: var(--ice-dim); }
 
 /* ===================================================================
@@ -496,7 +497,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .work-title { font-size: 1.25rem; }
   .work-list button { padding-block: 0.7rem; }
   .about-grid { grid-template-columns: 1fr; }
-  .timeline li { grid-template-columns: 1fr auto; }
-  .timeline-period { grid-column: 1 / -1; }
+  .timeline li { grid-template-columns: 1fr; gap: 0.25rem; }
   .footer { flex-direction: column; }
 }

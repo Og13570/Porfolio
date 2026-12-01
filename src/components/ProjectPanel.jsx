@@ -54,8 +54,8 @@ export default function ProjectPanel() {
             <h2 id="panel-title" className="panel-title">{p.title}</h2>
             <p className="panel-sub">{p.subtitle}</p>
             <dl className="panel-meta">
-              <div><dt>Year</dt><dd>{p.year}</dd></div>
-              <div><dt>Role</dt><dd>{p.role}</dd></div>
+              {p.year && <div><dt>Year</dt><dd>{p.year}</dd></div>}
+              <div><dt>Built with</dt><dd>{p.stack}</dd></div>
             </dl>
             {p.image && <img className="panel-img" src={p.image} alt={`${p.title} — ${p.subtitle}`} />}
             <p className="panel-summary">{p.summary}</p>

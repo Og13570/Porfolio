@@ -6,97 +6,98 @@
 // =====================================================================
 
 export const profile = {
-  name: "Your Name",
-  initials: "YN",
-  role: "Designer & developer",
+  name: "Om Gadewar",
+  initials: "OG",
+  role: "Computer Engineering student",
   // One or two sentences. Shown under your name on the first screen.
   intro:
-    "I design and build brand systems, product interfaces and print. Based in [City], open to freelance and full-time work.",
-  location: "City, Country",
+    "I build software across AI and machine learning, full-stack web apps and embedded systems. Studying Computer Engineering at NMIMS University, Mumbai, and looking for internships.",
+  location: "Mumbai, India",
   // Shown in the HUD readout in the corner. Any "lat, long" works.
-  coordinates: "64.1466° N, 21.9426° W",
-  availability: "Available from January 2027",
-  email: "hello@example.com",
-  resumeUrl: "", // e.g. "/resume.pdf" — put the file in /public. Leave "" to hide.
+  coordinates: "19.0760° N, 72.8777° E",
+  availability: "Open to internship opportunities",
+  email: "omgadewar700@gmail.com",
+  resumeUrl: "", // e.g. "resume.pdf" — put the file in /public. Leave "" to hide.
 };
 
 export const socials = [
-  { label: "GitHub", url: "https://github.com/yourusername" },
-  { label: "LinkedIn", url: "https://linkedin.com/in/yourusername" },
-  { label: "Instagram", url: "https://instagram.com/yourusername" },
+  { label: "GitHub", url: "https://github.com/Og13570" },
+  // Add more like this:
+  // { label: "LinkedIn", url: "https://linkedin.com/in/your-handle" },
 ];
 
 // Each project becomes an ice shard in the 3D scene plus a row in the list.
 //   color   — tint of the glowing core inside the shard (any CSS hex)
-//   image   — optional; put files in /public/projects and write "projects/ora.jpg"
-//   link    — optional live site / case study URL
+//   stack   — what it was built with
+//   year    — optional; leave "" to hide
+//   image   — optional; put files in /public/projects and write "projects/chatbot.jpg"
+//   link    — optional GitHub repo / live demo URL
 export const projects = [
   {
-    id: "ora",
-    title: "Ora",
-    subtitle: "Grocery delivery rebrand",
-    year: "2025",
-    role: "Identity, packaging",
+    id: "chatbot",
+    title: "AI Chatbot",
+    subtitle: "Conversational assistant on a Raspberry Pi",
+    year: "",
+    stack: "Java, Raspberry Pi 3, AI",
     color: "#4FE8FF",
     summary:
-      "A full identity refresh for a regional grocery delivery service — logo, packaging system and a motion language for the app.",
+      "An AI-based chatbot built with Java on a Raspberry Pi 3 that handles user queries with intelligent responses.",
     highlights: [
-      "Replace with an outcome, e.g. \"App store rating up from 3.9 to 4.6\"",
-      "Replace with what you owned on the project",
-      "Replace with the tools or methods you used",
+      "Integrated the chatbot's software logic with Raspberry Pi hardware",
+      "Applied AI concepts to understand and answer user queries",
+      "Combined Java programming with embedded systems work",
     ],
     image: "",
     link: "",
   },
   {
-    id: "fieldnote",
-    title: "Fieldnote",
-    subtitle: "Journaling app",
-    year: "2024",
-    role: "Product, UI system",
+    id: "social",
+    title: "Social Media App",
+    subtitle: "Real-time feeds with Flutter and Stream",
+    year: "",
+    stack: "Flutter, Dart, Stream Feeds SDK",
     color: "#8C6CFF",
     summary:
-      "A calm, offline-first journaling app. I led product design from first sketches to a shipped component library.",
-    highlights: ["Outcome goes here", "Your responsibility goes here"],
+      "A social media app with real-time activity feeds, built with Flutter and the Stream Feeds SDK.",
+    highlights: [
+      "Post creation, likes, comments and user interactions",
+      "Feeds that update in real time without reloading",
+      "Scalable, responsive UI focused on performance and modern design",
+    ],
     image: "",
     link: "",
   },
   {
-    id: "almanac",
-    title: "Almanac",
-    subtitle: "Quarterly print journal",
-    year: "2024",
-    role: "Editorial, typography",
+    id: "rul",
+    title: "Remaining Useful Life",
+    subtitle: "ML for predictive maintenance",
+    year: "",
+    stack: "Python, machine learning, NASA C-MAPSS",
     color: "#9FF5D8",
     summary:
-      "Art direction and typesetting for a 160-page quarterly on climate and craft.",
-    highlights: ["Outcome goes here", "Your responsibility goes here"],
+      "A machine learning model that predicts how long equipment can keep running, using sensor time-series data from NASA's C-MAPSS dataset.",
+    highlights: [
+      "Predicts Remaining Useful Life from multivariate sensor time-series",
+      "Trained on NASA's C-MAPSS turbofan engine dataset",
+      "Enables data-driven, predictive maintenance decisions",
+    ],
     image: "",
     link: "",
   },
   {
-    id: "kiln",
-    title: "Kiln",
-    subtitle: "Ceramics studio website",
-    year: "2023",
-    role: "Web, art direction",
+    id: "credit",
+    title: "Credit Risk & Fraud",
+    subtitle: "AI for digital lending",
+    year: "",
+    stack: "Python, machine learning, REST API, dashboard",
     color: "#FFB8A8",
     summary:
-      "A slow, tactile website for a ceramics studio, with a shop and a class booking flow.",
-    highlights: ["Outcome goes here", "Your responsibility goes here"],
-    image: "",
-    link: "",
-  },
-  {
-    id: "drift",
-    title: "Drift",
-    subtitle: "Generative poster series",
-    year: "2023",
-    role: "Creative coding",
-    color: "#C9E4FF",
-    summary:
-      "Twenty-four posters generated from wind data, printed in risograph.",
-    highlights: ["Outcome goes here"],
+      "An AI-driven FinTech platform that predicts credit risk and detects fraud using real-world financial data.",
+    highlights: [
+      "Credit risk prediction and fraud detection on real financial data",
+      "Explainable ML models, so each decision can be understood",
+      "Served through a REST API with an interactive dashboard",
+    ],
     image: "",
     link: "",
   },
@@ -105,22 +106,26 @@ export const projects = [
 export const about = {
   // Paragraphs of your story. Keep each under ~60 words.
   paragraphs: [
-    "I move between screens and paper — a brand system one week, an interface the next, a printed piece after that.",
-    "I care most about the details that make something feel considered rather than default, and I write the code when the idea needs it.",
+    "I'm a Computer Engineering student at NMIMS University, in the fifth year of a six-year programme specialising in Computer Science.",
+    "I work mostly in C++, Python and web technologies, with hands-on experience in software development, web apps and embedded systems. I'm looking for internships where I can put that to work on innovative projects and keep learning.",
   ],
-  skills: [
-    "Brand identity",
-    "Product design",
-    "Design systems",
-    "Editorial & print",
-    "React & three.js",
-    "Motion",
+  // Skill groups shown as chips. Add, remove or rename groups freely.
+  groups: [
+    { title: "Languages", items: ["Python", "C++", "Java", "SQL", "HTML / CSS", "Assembly"] },
+    { title: "Technical", items: ["Full stack", "AI / ML", "DSA", "Problem solving", "Project management"] },
+    { title: "Data & design", items: ["Power BI", "Excel", "SQL", "Figma"] },
+    {
+      title: "Soft skills",
+      items: ["Leadership", "Teamwork", "Detail oriented", "Time management", "Communication", "Critical thinking"],
+    },
   ],
-  tools: ["Figma", "After Effects", "Adobe CC", "Blender", "VS Code"],
-  // Most recent first.
-  experience: [
-    { period: "2024 — now", title: "Design lead", org: "Company A" },
-    { period: "2021 — 2024", title: "Product designer", org: "Company B" },
-    { period: "2019 — 2021", title: "Junior designer", org: "Studio C" },
+  // Timeline below the skills. Most recent first.
+  timelineTitle: "Education",
+  timeline: [
+    {
+      period: "2021 — 2027",
+      title: "Computer Engineering, Computer Science specialisation",
+      org: "NMIMS University, Mumbai",
+    },
   ],
 };

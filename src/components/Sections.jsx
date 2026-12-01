@@ -33,7 +33,7 @@ export function Work() {
         <div className="work-panel">
           <h2 id="work-title" className="section-title">Selected work</h2>
           <p className="section-note">
-            {projects.length} projects frozen in the ice. Scroll to turn the ring, select a shard or a title to open it.
+            {projects.length} projects frozen in the ice. Scroll to turn the ring, then select a shard or a title to open it.
           </p>
           <ol className="work-list">
             {projects.map((p, i) => (
@@ -49,7 +49,7 @@ export function Work() {
                 >
                   <span className="work-title"><Scramble text={p.title} /></span>
                   <span className="work-sub">{p.subtitle}</span>
-                  <span className="work-year">{p.year}</span>
+                  {p.year && <span className="work-year">{p.year}</span>}
                 </button>
               </li>
             ))}
@@ -70,30 +70,32 @@ export function About() {
         ))}
 
         <div className="about-grid">
-          <div>
-            <h3 className="about-h">What I do</h3>
-            <ul className="chips">
-              {about.skills.map((s) => <li key={s}>{s}</li>)}
-            </ul>
-          </div>
-          <div>
-            <h3 className="about-h">Tools</h3>
-            <ul className="chips chips--quiet">
-              {about.tools.map((s) => <li key={s}>{s}</li>)}
-            </ul>
-          </div>
+          {about.groups.map((g, gi) => (
+            <div key={g.title}>
+              <h3 className="about-h">{g.title}</h3>
+              <ul className={`chips${gi % 2 ? " chips--quiet" : ""}`}>
+                {g.items.map((s) => <li key={s}>{s}</li>)}
+              </ul>
+            </div>
+          ))}
         </div>
 
-        <h3 className="about-h">Experience</h3>
-        <ol className="timeline">
-          {about.experience.map((e) => (
-            <li key={e.period + e.org}>
-              <span className="timeline-period">{e.period}</span>
-              <span className="timeline-role">{e.title}</span>
-              <span className="timeline-org">{e.org}</span>
-            </li>
-          ))}
-        </ol>
+        {about.timeline?.length > 0 && (
+          <>
+            <h3 className="about-h">{about.timelineTitle}</h3>
+            <ol className="timeline">
+              {about.timeline.map((e) => (
+                <li key={e.period + e.org}>
+                  <span className="timeline-period">{e.period}</span>
+                  <span className="timeline-body">
+                    <span className="timeline-role">{e.title}</span>
+                    <span className="timeline-org">{e.org}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
       </div>
     </section>
   );
