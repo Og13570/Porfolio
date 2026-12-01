@@ -1,156 +1,19 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>[Om Gadewar] — Design Portfolio</title>
-<meta name="description" content="[Your Name] — designer working across brand, product, and print.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-
-  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
-
-  <header class="site-header">
-    <a class="mark" href="#top" data-scramble>[YN]</a>
-    <nav class="site-nav">
-      <a href="#work" data-scramble>Work</a>
-      <a href="#play" data-scramble>Play</a>
-      <a href="#about" data-scramble>About</a>
-      <a href="#contact" data-scramble>Contact</a>
-    </nav>
-  </header>
-
-  <main id="top">
-
-    <section class="hero">
-      <p class="hero-meta">Design portfolio — 2026 edition</p>
-      <h1 class="hero-name glitch">
-        <span class="glitch-layer glitch-base">[Your Name]</span>
-        <span class="glitch-layer glitch-cyan" aria-hidden="true">[Your Name]</span>
-        <span class="glitch-layer glitch-violet" aria-hidden="true">[Your Name]</span>
-      </h1>
-      <p class="hero-role">Designer working across brand systems, product, and print. Based in [City]. Open for [freelance / full-time] work.</p>
-    </section>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Brand identity</span><span>·</span>
-        <span>Product design</span><span>·</span>
-        <span>Editorial &amp; print</span><span>·</span>
-        <span>Art direction</span><span>·</span>
-        <span>Brand identity</span><span>·</span>
-        <span>Product design</span><span>·</span>
-        <span>Editorial &amp; print</span><span>·</span>
-        <span>Art direction</span><span>·</span>
-      </div>
-    </div>
-
-    <section class="work" id="work">
-      <div class="section-head">
-        <h2>Selected work</h2>
-        <p>04 projects, encased — hover to break the ice</p>
-      </div>
-
-      <div class="ice-grid">
-        <article class="ice-block ice-block--wide" data-swatch="1">
-          <div class="ice-block-visual">
-            <span class="ice-block-index">01</span>
-          </div>
-          <div class="ice-block-info">
-            <h3 data-scramble>Ora — grocery delivery rebrand</h3>
-            <p class="ice-block-tags">Identity, packaging — 2025</p>
-          </div>
-        </article>
-
-        <article class="ice-block" data-swatch="2">
-          <div class="ice-block-visual">
-            <span class="ice-block-index">02</span>
-          </div>
-          <div class="ice-block-info">
-            <h3 data-scramble>Fieldnote — journaling app</h3>
-            <p class="ice-block-tags">Product, UI system — 2024</p>
-          </div>
-        </article>
-
-        <article class="ice-block" data-swatch="3">
-          <div class="ice-block-visual">
-            <span class="ice-block-index">03</span>
-          </div>
-          <div class="ice-block-info">
-            <h3 data-scramble>Almanac — quarterly print journal</h3>
-            <p class="ice-block-tags">Editorial, typography — 2024</p>
-          </div>
-        </article>
-
-        <article class="ice-block ice-block--wide" data-swatch="4">
-          <div class="ice-block-visual">
-            <span class="ice-block-index">04</span>
-          </div>
-          <div class="ice-block-info">
-            <h3 data-scramble>Kiln — ceramics studio site</h3>
-            <p class="ice-block-tags">Web, art direction — 2023</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="playground" id="play">
-      <div class="section-head">
-        <h2>Field study</h2>
-        <p>Move your cursor, or tap and drag on mobile</p>
-      </div>
-      <div class="playground-frame">
-        <canvas id="field-canvas"></canvas>
-        <p class="playground-caption">A small generative piece — particles drift on their own, and gather toward wherever you point. Built with plain canvas, no libraries.</p>
-      </div>
-    </section>
-
-    <section class="about" id="about">
-      <div class="section-head">
-        <h2>About</h2>
-      </div>
-      <div class="about-body">
-        <p class="about-lede">I'm [Your Name], a designer who moves between screens and paper — a brand system one week, an interface the next, a printed piece after that. I care most about the details that make something feel considered rather than default.</p>
-        <div class="about-cols">
-          <div>
-            <p class="about-label">Currently</p>
-            <p>Design lead at [Company], previously at [Company].</p>
-          </div>
-          <div>
-            <p class="about-label">Tools</p>
-            <p>Figma, After Effects, Adobe CC, code when needed.</p>
-          </div>
-          <div>
-            <p class="about-label">Focus</p>
-            <p>Identity systems, product UI, editorial design.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <div class="section-head">
-        <h2>Get in touch</h2>
-      </div>
-      <a class="contact-link" href="mailto:hello@example.com" data-scramble>hello@example.com</a>
-      <div class="contact-social">
-        <a href="https://github.com/yourusername" target="_blank" rel="noopener" data-scramble>GitHub</a>
-        <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener" data-scramble>LinkedIn</a>
-        <a href="https://instagram.com/yourusername" target="_blank" rel="noopener" data-scramble>Instagram</a>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <p>[Your Name], [Year]</p>
-    <a href="#top" data-scramble>Back to top</a>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Name — Portfolio</title>
+    <meta name="description" content="Portfolio of Your Name — designer and developer." />
+    <meta name="theme-color" content="#05070A" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2 26 10v12l-10 8-10-8V10z' fill='%234FE8FF'/></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>This portfolio needs JavaScript to show its 3D scene.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
